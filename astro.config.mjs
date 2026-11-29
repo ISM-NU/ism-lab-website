@@ -2,10 +2,9 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  // Placeholder until the domain's DNS record exists. Set it to the public URL
-  // then: Base.astro emits an absolute og:image only when this is not localhost,
-  // so a build with the placeholder never publishes a localhost link.
-  site: "http://localhost:4321",
+  // Public origin; used for canonical URLs and absolute links. Base.astro emits
+  // an absolute og:image only when this is not localhost.
+  site: "https://ism-lab.org",
   trailingSlash: "ignore",
   prefetch: { prefetchAll: true },
 });

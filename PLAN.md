@@ -179,7 +179,7 @@ before the site goes public.
 ## Deploy (2026-11-15)
 - [x] Static site served on musicroombot from a Caddy container on
       127.0.0.1:8796 (deploy/deploy.sh).
-- [ ] Public hostname: DNS A record for ism.unsoundmint.com -> 46.62.161.228
+- [ ] Public hostname: DNS A record for ism-lab.org -> 46.62.161.228
       and the deploy/Caddyfile.snippet block in /etc/caddy/Caddyfile (sudo).
       Until Dana has approved the findings and join page, consider holding this.
 
