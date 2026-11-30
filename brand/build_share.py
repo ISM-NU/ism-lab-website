@@ -52,20 +52,20 @@ def main():
     # some viewers fail to read after Ghostscript.
     subprocess.run(["gs", "-q", "-sDEVICE=pdfwrite", "-dCompatibilityLevel=1.6", "-dPDFSETTINGS=/printer",
                     "-sColorConversionStrategy=RGB", "-dAutoFilterColorImages=false", "-dColorImageFilter=/DCTEncode",
-                    "-dJPEGQ=88", "-dNOPAUSE", "-dBATCH", f"-sOutputFile={DEST / 'ism-nu-brand-guide.pdf'}",
-                    str(OUT / "ism-nu-brand-guide.pdf")], check=True)
+                    "-dJPEGQ=88", "-dNOPAUSE", "-dBATCH", f"-sOutputFile={DEST / 'ism-lab-brand-guide.pdf'}",
+                    str(OUT / "ism-lab-brand-guide.pdf")], check=True)
     # The /brand page shows the wordmark itself.
-    shutil.copy(ASSETS / "logo" / "ism-nu-wordmark-on-dark.svg", DEST)
+    shutil.copy(ASSETS / "logo" / "ism-lab-wordmark-on-dark.svg", DEST)
     logos = sorted((ASSETS / "logo").glob("*.*"))
-    zipped("ism-nu-logos.zip", [(f"ism-nu-logos/{p.name}", p) for p in logos])
+    zipped("ism-lab-logos.zip", [(f"ism-lab-logos/{p.name}", p) for p in logos])
     fonts = sorted((ASSETS / "fonts").glob("*.ttf"))
-    zipped("ism-nu-fonts.zip", [(f"ism-nu-fonts/{p.name}", p) for p in fonts]
-           + [(f"ism-nu-fonts/{n}", p) for n, p in LICENCES.items()]
-           + [("ism-nu-fonts/README.txt", FONT_NOTE)])
+    zipped("ism-lab-fonts.zip", [(f"ism-lab-fonts/{p.name}", p) for p in fonts]
+           + [(f"ism-lab-fonts/{n}", p) for n, p in LICENCES.items()]
+           + [("ism-lab-fonts/README.txt", FONT_NOTE)])
     # The "brand" PowerPoint files name the real fonts; the stage and canva
     # versions exist only for the Canva import and stay out of the download.
-    decks = sorted(OUT.glob("ism-nu-*-brand.pptx"))
-    zipped("ism-nu-powerpoint.zip", [(f"ism-nu-powerpoint/{p.name.replace('-brand', '')}", p) for p in decks])
+    decks = sorted(OUT.glob("ism-lab-*-brand.pptx"))
+    zipped("ism-lab-powerpoint.zip", [(f"ism-lab-powerpoint/{p.name.replace('-brand', '')}", p) for p in decks])
     # File sizes for the page, which has no file system access at type-check time.
     sizes = {p.name: p.stat().st_size for p in sorted(DEST.iterdir())}
     (ROOT / "src/data/brand-files.json").write_text(json.dumps(sizes, indent=2) + "\n")

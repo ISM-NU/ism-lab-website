@@ -172,7 +172,7 @@ before the site goes public.
       flags.foregroundWipe and drop FilamentNet's preview prop if approved.
 
 ## GitHub organisation avatar (2026-11-15)
-- brand/ism-nu-github-avatar.png (1024 px), made by brand/make_avatar.py from
+- brand/ism-lab-github-avatar.png (1024 px), made by brand/make_avatar.py from
   public/sky/lmc-bfield.webp and the Doto font. Upload by hand in the ISM-NU
   organisation settings (the API cannot set an org avatar).
 

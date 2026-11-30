@@ -1,4 +1,4 @@
-"""Brand guide for the ISM group: brand/out/ism-nu-brand-guide.pdf.
+"""Brand guide for the ISM group: brand/out/ism-lab-brand-guide.pdf.
 
 The colours are read from src/styles/global.css and the type is set in the
 files from brand/assets/fonts, so the guide shows what the site uses.
@@ -22,7 +22,7 @@ MONO_CYR = NM / "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-cyrill
 COLOURS = [  # token, name, role
     ("void", "Void", "Background of dark pages, slides and the site."),
     ("paper", "Paper", "Reading surfaces: content slides, posters, print."),
-    ("signal", "Signal", "One accent on dark grounds: the /NU, live readouts, selection, the key number."),
+    ("signal", "Signal", "One accent on dark grounds: the LAB, live readouts, selection, the key number."),
     ("signal-on-paper", "Signal on paper", "The same accent on paper. Darker, so small text stays readable."),
     ("grey", "Grey", "Labels and secondary text on dark grounds."),
     ("on-paper", "Ink on paper", "Text on paper."),
@@ -96,7 +96,7 @@ li::marker {{ color: {T['signal-on-paper']}; content: "■  "; font-size: 12px; 
 <div style="position:absolute;inset:0;background:linear-gradient(90deg,#000 35%,rgba(0,0,0,.2))"></div>
 <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
 <div style="position:relative;width:760px;margin-top:150px">
-<div class="fit" style="height:150px">{svg('ism-nu-stacked-on-dark')}</div>
+<div class="fit" style="height:150px">{svg('ism-lab-stacked-on-dark')}</div>
 <p class="lab red" style="margin-top:72px">Interstellar medium group · Nazarbayev University</p>
 <h1 style="margin-top:12px">Brand guide</h1>
 <p class="dim" style="margin-top:24px">Logo, colour, type, images and templates for slides, announcements and posters. Version 1, November 2026.</p>
@@ -109,7 +109,7 @@ li::marker {{ color: {T['signal-on-paper']}; content: "■  "; font-size: 12px; 
 <div><h2>The idea</h2>
 <p>The group's look comes from the website: an observatory console. A black field, thin frames, mono labels like instrument readouts, and paper surfaces for anything people read for longer than a few seconds.</p>
 <p>Colour comes from the data. Maps and images bring their own colour, so the interface stays black, white and grey with a single red accent.</p>
-<p>Red means "this one". It marks the /NU in the logo, a live readout, a selected item or the number a slide is about. If a page has red in three places, two of them are wrong.</p></div>
+<p>Red means "this one". It marks the LAB in the logo, a live readout, a selected item or the number a slide is about. If a page has red in three places, two of them are wrong.</p></div>
 <div><h2>In short</h2>
 <ul><li>Dark grounds for titles, dividers and images. Paper for text, plots and tables.</li>
 <li>Headlines in condensed capitals. Body text in a plain sans. Labels, data and dates in mono capitals with wide spacing.</li>
@@ -118,17 +118,17 @@ li::marker {{ color: {T['signal-on-paper']}; content: "■  "; font-size: 12px; 
 <li>Write titles as findings, not topics, wherever possible.</li></ul></div></div>""", 2, "01 · Principles"))
 
     # 3 Logo versions
-    tiles = [("ism-nu-wordmark-on-dark", "#000", "Wordmark on dark"),
-             ("ism-nu-wordmark-on-light", T["paper"], "Wordmark on paper"),
-             ("ism-nu-stacked-on-dark", "#000", "Stacked, for square spaces"),
-             ("ism-nu-mark-on-dark", "#000", "Mark, for icons and avatars"),
-             ("ism-nu-wordmark-white", "#000", "One colour, light"),
-             ("ism-nu-wordmark-black", T["paper"], "One colour, dark"),
-             ("ism-nu-stacked-on-light", T["paper"], "Stacked on paper"),
-             ("ism-nu-mark-on-light", T["paper"], "Mark on paper")]
+    tiles = [("ism-lab-wordmark-on-dark", "#000", "Wordmark on dark"),
+             ("ism-lab-wordmark-on-light", T["paper"], "Wordmark on paper"),
+             ("ism-lab-stacked-on-dark", "#000", "Stacked, for square spaces"),
+             ("ism-lab-mark-on-dark", "#000", "Mark, for icons and avatars"),
+             ("ism-lab-wordmark-white", "#000", "One colour, light"),
+             ("ism-lab-wordmark-black", T["paper"], "One colour, dark"),
+             ("ism-lab-stacked-on-light", T["paper"], "Stacked on paper"),
+             ("ism-lab-mark-on-light", T["paper"], "Mark on paper")]
     cells = "".join(f'<div><div class="tile cell" style="background:{bg}">{svg(n)}</div><p class="lab" style="margin-top:10px">{t}</p></div>'
                     for n, bg, t in tiles)
-    pages.append(page("", f"""<h2>Logo</h2><p>ISM/NU set in Doto, the dot-matrix face from the website, with /NU in the accent colour. The files are outlines, so the logo looks the same everywhere without the font installed.</p>
+    pages.append(page("", f"""<h2>Logo</h2><p>ISM LAB set in Doto, the dot-matrix face from the website, with LAB in the accent colour. The files are outlines, so the logo looks the same everywhere without the font installed.</p>
 <p>The mark is a small space telescope between two stars, drawn on a 16-pixel grid so it stays sharp as a browser tab icon. Where a service crops pictures to a circle, use the avatar file, which leaves room for the crop.</p>
 <div class="grid cols4" style="margin-top:28px">{cells}</div>""", 3, "02 · Logo"))
 
@@ -140,14 +140,14 @@ li::marker {{ color: {T['signal-on-paper']}; content: "■  "; font-size: 12px; 
 <p>Use the one-colour versions where red is not available or would be too small to read, for example in the site header, on single-colour print, in footers under 20 px tall and on embroidery.</p>
 <p>On a photo or map, place it on a dark part of the image or dim the image under it. Use the "on dark" files on dark grounds and the "on light" files on paper.</p></div>
 <div><h2>Avoid</h2><ul>
-<li>Retyping ISM/NU in another font, including Doto, instead of using the files.</li>
-<li>Changing the red to another colour, or making ISM red and /NU white.</li>
+<li>Retyping ISM LAB in another font, including Doto, instead of using the files.</li>
+<li>Changing the red to another colour, or making ISM red and LAB white.</li>
 <li>Stretching, outlining, adding shadows or glows.</li>
 <li>Placing it over a bright part of an image without dimming.</li>
-<li>Writing "ISM-NU" or "ISM NU" in running text. In text, write "the ISM group at Nazarbayev University".</li></ul>
+<li>Writing the old name, ISM/NU or ISM-NU. In running text, write "ISM LAB" or "the ISM group at Nazarbayev University".</li></ul>
 <div class="grid cols2" style="margin-top:28px">
-<div class="cell tile" style="background:#000;position:relative"><div style="outline:2px dashed {T['signal']};outline-offset:24px;width:80%">{svg('ism-nu-wordmark-on-dark')}</div></div>
-<div class="cell tile" style="background:#000"><div style="width:22%">{svg('ism-nu-wordmark-on-dark')}</div></div></div>
+<div class="cell tile" style="background:#000;position:relative"><div style="outline:2px dashed {T['signal']};outline-offset:24px;width:80%">{svg('ism-lab-wordmark-on-dark')}</div></div>
+<div class="cell tile" style="background:#000"><div style="width:22%">{svg('ism-lab-wordmark-on-dark')}</div></div></div>
 <div class="grid cols2"><p class="lab" style="margin-top:10px">Clear space: half the height</p><p class="lab" style="margin-top:10px">Small use: 12 px tall at least</p></div></div></div>""", 4, "02 · Logo"))
 
     # 5 Colour
@@ -237,8 +237,8 @@ li::marker {{ color: {T['signal-on-paper']}; content: "■  "; font-size: 12px; 
 <table><tr><th>What</th><th>Where</th></tr>
 <tr><td>Logos, SVG and PNG</td><td class="mono">brand/assets/logo/</td></tr>
 <tr><td>Fonts for upload to Canva or install</td><td class="mono">brand/assets/fonts/</td></tr>
-<tr><td>Canva Brand Kit</td><td>"ISM/NU": colours, logos and the four fonts</td></tr>
-<tr><td>Canva templates, Brand version</td><td>ISM/NU · Slides, Announcement post, Announcement A4, Poster A0 (Brand fonts)</td></tr>
+<tr><td>Canva Brand Kit</td><td>"ISM LAB": colours, logos and the four fonts</td></tr>
+<tr><td>Canva templates, Brand version</td><td>ISM LAB · Slides, Announcement post, Announcement A4, Poster A0 (Brand fonts)</td></tr>
 <tr><td>Canva templates, Canva version</td><td>The same four, marked "Canva fonts"</td></tr>
 <tr><td>PowerPoint files</td><td class="mono">brand/out/*.pptx, built by brand/build_templates.py</td></tr>
 <tr><td>Website source of the colours</td><td class="mono">src/styles/global.css</td></tr></table>
@@ -247,7 +247,7 @@ li::marker {{ color: {T['signal-on-paper']}; content: "■  "; font-size: 12px; 
     doc = f"<!doctype html><html><head><meta charset='utf-8'><style>{css}</style></head><body>{''.join(pages)}</body></html>"
     src = OUT / "brand-guide.html"
     src.write_text(doc)
-    pdf = OUT / "ism-nu-brand-guide.pdf"
+    pdf = OUT / "ism-lab-brand-guide.pdf"
     subprocess.run(["google-chrome", "--headless=new", "--disable-gpu", "--allow-file-access-from-files",
                     "--no-pdf-header-footer", f"--print-to-pdf={pdf}", src.as_uri()], check=True,
                    stderr=subprocess.DEVNULL)

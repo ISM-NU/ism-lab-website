@@ -1,4 +1,4 @@
-"""GitHub organisation avatar for ISM-NU (1024 x 1024 PNG).
+"""GitHub organisation avatar for ISM LAB (1024 x 1024 PNG).
 
 The background is the site's LMC map (Planck 353 GHz dust with the field
 orientation as texture, public/sky/lmc-bfield.webp), dimmed so the dot-matrix
@@ -26,11 +26,11 @@ bg = Image.eval(bg, lambda x: int(x * 0.5))
 
 d = ImageDraw.Draw(bg)
 font = ImageFont.truetype(str(font_path), 350)
-lines = [("ISM", INK), ("/NU", SIGNAL)]
+lines = [("ISM", INK), ("LAB", SIGNAL)]
 boxes = [d.textbbox((0, 0), t, font=font) for t, _ in lines]
 gap = 40
 y = (S - sum(b[3] - b[1] for b in boxes) - gap) / 2
 for (t, col), b in zip(lines, boxes):
     d.text(((S - (b[2] - b[0])) / 2 - b[0], y - b[1]), t, font=font, fill=col)
     y += (b[3] - b[1]) + gap
-bg.save(Path(__file__).with_name("ism-nu-github-avatar.png"))
+bg.save(Path(__file__).with_name("ism-lab-github-avatar.png"))

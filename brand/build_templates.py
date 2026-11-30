@@ -2,7 +2,7 @@
 
 Formats: 16:9 slides, a 4:5 seminar announcement post, an A4 announcement
 flyer and an A0 portrait poster. Each is written in three font versions to
-brand/out/ism-nu-<format>-<version>.pptx:
+brand/out/ism-lab-<format>-<version>.pptx:
 
 - brand: the site's fonts by name. For PowerPoint or Keynote on a computer
   with brand/assets/fonts installed.
@@ -184,7 +184,7 @@ class Doc:
                          caps=True, track=0.12, align=align)
 
     def logo(self, s, x, y, h, variant="on-dark", kind="wordmark"):
-        return s.shapes.add_picture(str(ASSETS / "logo" / f"ism-nu-{kind}-{variant}.png"),
+        return s.shapes.add_picture(str(ASSETS / "logo" / f"ism-lab-{kind}-{variant}.png"),
                                     self.u(x), self.u(y), height=self.u(h))
 
     def picture(self, s, path, x, y, w, h):
@@ -354,7 +354,7 @@ def slides(v):
     d.text(s, 860, 300, 964, 160, "Questions", role="head", size=144, caps=True)
     d.text(s, 860, 500, 964, 200, [[("name.surname@nu.edu.kz", "mono", INK)], [("github.com/ISM-NU", "mono", GREY)]], size=30, lh=1.6)
     d.label(s, M, 990, 1400, "Interstellar medium group · Nazarbayev University · Astana")
-    return d.save(f"ism-nu-slides-{v}.pptx")
+    return d.save(f"ism-lab-slides-{v}.pptx")
 
 
 # ---------- announcements ----------
@@ -392,7 +392,7 @@ def announcement(v, fmt):
     d.figure_box(s, W - M - 180 * k, by + 28 * k, 180 * k, 180 * k, "QR", dark=True, size=18 * k)
     d.label(s, M, by + 150 * k, W - 2 * M - 220 * k, "Open to all · in English", size=18 * k, color=INK)
     d.label(s, M, H - M + 10 * k, W - 2 * M, credit, size=14 * k)
-    return d.save(f"ism-nu-announcement-{name}-{v}.pptx")
+    return d.save(f"ism-lab-announcement-{name}-{v}.pptx")
 
 
 # ---------- A0 poster ----------
@@ -447,7 +447,7 @@ def poster(v):
     d.label(s, 2150, fy + 90, 700, "Contact", size=32)
     d.text(s, 2150, fy + 150, 760, 200, [[("name.surname@nu.edu.kz", "mono", INK)], [("github.com/ISM-NU", "mono", GREY)]], size=34, lh=1.6)
     d.figure_box(s, W - M - 300, fy + 90, 300, 300, "QR", dark=True, size=32)
-    return d.save(f"ism-nu-poster-a0-{v}.pptx")
+    return d.save(f"ism-lab-poster-a0-{v}.pptx")
 
 
 BUILDERS = {"slides": slides, "post": lambda v: announcement(v, "post"),

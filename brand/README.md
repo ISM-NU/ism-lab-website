@@ -8,10 +8,10 @@ here is generated from the website: colours are read from
 | Script | Writes |
 |---|---|
 | `build_assets.py` | `assets/logo/` (wordmark, stacked, mark; SVG outlines and 2000 px PNG), `assets/fonts/` (static cuts for Canva or desktop install) and `public/favicon.svg` |
-| `build_templates.py` | `out/ism-nu-{slides,announcement-post,announcement-a4,poster-a0}-{brand,canva,stage}.pptx` |
-| `build_book.py` | `out/ism-nu-brand-guide.pdf` (reads previews from `out/previews/`) |
+| `build_templates.py` | `out/ism-lab-{slides,announcement-post,announcement-a4,poster-a0}-{brand,canva,stage}.pptx` |
+| `build_book.py` | `out/ism-lab-brand-guide.pdf` (reads previews from `out/previews/`) |
 | `build_share.py` | `public/brand/` (guide, logo, font and PowerPoint downloads for the site's `/brand` page) and `src/data/brand-files.json` |
-| `make_avatar.py` | `ism-nu-github-avatar.png` |
+| `make_avatar.py` | `ism-lab-github-avatar.png` |
 
     python3 -m venv /tmp/brand-venv && /tmp/brand-venv/bin/pip install python-pptx pillow fonttools brotli
     /tmp/brand-venv/bin/python brand/build_assets.py      # also needs magick
@@ -21,9 +21,21 @@ here is generated from the website: colours are read from
 
 `assets/` is tracked so people can download the logos and fonts. `out/` is not.
 
+`build_book.py` needs template previews in `out/previews/`. Render them after
+`build_templates.py` with the brand fonts installed (copy `assets/fonts/*.ttf`
+to `~/.local/share/fonts/` and run `fc-cache -f`):
+
+    cd brand/out && soffice --headless --convert-to pdf --outdir /tmp/prev ism-lab-*-brand.pptx ism-lab-slides-canva.pptx
+    cd previews
+    pdftoppm -png -scale-to-x 800 -scale-to-y 450 /tmp/prev/ism-lab-slides-brand.pdf slides
+    pdftoppm -png -scale-to-x 800 -scale-to-y 450 -f 1 -l 1 /tmp/prev/ism-lab-slides-canva.pdf slides-canva
+    pdftoppm -png -singlefile -scale-to-x 675 -scale-to-y 844 /tmp/prev/ism-lab-announcement-post-brand.pdf post
+    pdftoppm -png -singlefile -scale-to-x 497 -scale-to-y 702 /tmp/prev/ism-lab-announcement-a4-brand.pdf a4
+    pdftoppm -png -singlefile -scale-to-x 464 -scale-to-y 656 /tmp/prev/ism-lab-poster-a0-brand.pdf poster
+
 The mark (a space telescope between two stars) is pixel art on a 16 x 16 grid,
 kept as a text grid in `build_assets.py`. Edit the pixels there, never
-`public/favicon.svg` by hand. `ism-nu-mark-avatar` is for services that crop to
+`public/favicon.svg` by hand. `ism-lab-mark-avatar` is for services that crop to
 a circle; the plain mark files lose their stars in a round crop.
 
 ## Getting templates into Canva

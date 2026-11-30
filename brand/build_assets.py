@@ -3,7 +3,7 @@
 Writes brand/assets/logo/*.svg and *.png, brand/assets/fonts/*.ttf and
 public/favicon.svg (the mark on a black tile).
 
-The wordmark is the site's ISM/NU set in Doto Black, converted to outlines so
+The wordmark is the site's ISM LAB set in Doto Black, converted to outlines so
 nobody needs the font to use the logo. Colours come from src/styles/global.css.
 The fonts are static cuts of the site's variable fonts for Canva's Brand Kit,
 which takes one file per style. All three families are SIL OFL, which allows
@@ -111,27 +111,29 @@ def logos():
     out.mkdir(parents=True, exist_ok=True)
     upm = doto["head"].unitsPerEm
     for name, (main, acc) in SETS.items():
-        # Horizontal: ISM/NU on one line, "/NU" in the accent.
+        # Horizontal: ISM LAB on one line, "LAB" in the accent. The gap is a
+        # typed space with the tracking on both sides, as in the site header.
+        space = doto["hmtx"][doto.getBestCmap()[ord(" ")]][0]
         d1, b1, x = runs(doto, "ISM")
-        d2, b2, _ = runs(doto, "/NU", x + TRACK * upm)
+        d2, b2, _ = runs(doto, "LAB", x + space + 2 * TRACK * upm)
         pad = 0  # clear space is a rule in the brandbook, not baked into the file
-        (out / f"ism-nu-wordmark-{name}.svg").write_text(svg([(d1, main), (d2, acc)], union(b1, b2), pad))
-        # Stacked: ISM over /NU, right edges aligned as on the GitHub avatar.
+        (out / f"ism-lab-wordmark-{name}.svg").write_text(svg([(d1, main), (d2, acc)], union(b1, b2), pad))
+        # Stacked: ISM over LAB. Both are three letters, so left edges align.
         gap = 0.18 * upm
         d1, b1, _ = runs(doto, "ISM")
         line2_y = (b1[3] - b1[1]) + gap
-        _, b2probe, _ = runs(doto, "/NU", 0, line2_y)
-        shift = b1[2] - b2probe[2]
-        d2, b2, _ = runs(doto, "/NU", shift, line2_y)
-        (out / f"ism-nu-stacked-{name}.svg").write_text(svg([(d1, main), (d2, acc)], union(b1, b2), pad))
+        _, b2probe, _ = runs(doto, "LAB", 0, line2_y)
+        shift = b1[0] - b2probe[0]
+        d2, b2, _ = runs(doto, "LAB", shift, line2_y)
+        (out / f"ism-lab-stacked-{name}.svg").write_text(svg([(d1, main), (d2, acc)], union(b1, b2), pad))
         # Mark: transparent, cropped to the drawing.
-        (out / f"ism-nu-mark-{name}.svg").write_text(mark_svg(main, acc, "1 1 14 14", None))
+        (out / f"ism-lab-mark-{name}.svg").write_text(mark_svg(main, acc, "1 1 14 14", None))
     # Square black tiles: the favicon, and an avatar whose drawing fits inside
     # the inscribed circle so round crops (GitHub, Telegram, Slack) cut nothing.
     favicon = mark_svg(T["ink"], T["signal"], "0 0 16 16", T["void"])
-    (out / "ism-nu-mark-tile.svg").write_text(favicon)
+    (out / "ism-lab-mark-tile.svg").write_text(favicon)
     (ROOT / "public" / "favicon.svg").write_text(favicon)
-    (out / "ism-nu-mark-avatar.svg").write_text(mark_svg(T["ink"], T["signal"], "-2 -2 20 20", T["void"]))
+    (out / "ism-lab-mark-avatar.svg").write_text(mark_svg(T["ink"], T["signal"], "-2 -2 20 20", T["void"]))
     # PNG copies, 2000 px on the long side, transparent, for Canva and Office.
     # Density is set per file so the raster comes out at 2000 px directly; the
     # mark is pixel art and blurs if it is rendered small and scaled up.
@@ -147,7 +149,7 @@ def rename(font, family, style, weight, bold=False):
         name.removeNames(nameID=nid)
     full = family if style == "Regular" else f"{family} {style}"
     ps = (family.replace(" ", "") + "-" + style.replace(" ", ""))
-    for nid, val in ((1, family), (2, style), (3, f"ISM-NU;{ps}"), (4, full), (6, ps)):
+    for nid, val in ((1, family), (2, style), (3, f"ISM-LAB;{ps}"), (4, full), (6, ps)):
         name.setName(val, nid, 3, 1, 0x409)
         name.setName(val, nid, 1, 0, 0)
     font["OS/2"].usWeightClass = weight
