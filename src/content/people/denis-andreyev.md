@@ -12,9 +12,9 @@ lines: [lmc]
 short: "Improves the efficiency of the ROHSA decomposition code and applies the velocity gradient technique to atomic line data, to separate the Milky Way foreground from the Large Magellanic Cloud and study the LMC's magnetic field and atomic gas. Also builds this website."
 work:
   - title: "VGT.jl"
-    note: "The velocity gradient technique as a parallel Julia package, tested on synthetic cubes from MHD simulations. Private until publication."
+    note: "The velocity gradient technique as a parallel Julia package. Private until publication."
   - title: "ROHSA-LMC"
-    note: "ROHSA Gaussian decomposition of LMC H I cubes, with OpenMP speed-ups, velocity-layer cubes and disk de-rotation."
+    note: "ROHSA Gaussian decomposition of H I cubes, with OpenMP speed-ups."
     href: "https://github.com/ISM-NU/ROHSA-LMC"
   - title: "Pull requests to ROHSA"
     note: "OpenMP parallelisation, a faster cost function and convolution, binary input, and an integer-overflow fix for large cubes, offered to the upstream ROHSA code."

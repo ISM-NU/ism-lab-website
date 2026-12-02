@@ -14,8 +14,8 @@ papers:
   - "2023MNRAS.524.2994H"
 upcoming:
   # Unpublished work is described in general terms only (Dana, 2026-12-02).
-  - title: "Field from GASKAP-HI velocity gradients"
-    note: "The same velocity-gradient method applied to GASKAP-HI 21 cm data, at 30 arcsecond resolution instead of the 16 arcminutes of GASS."
+  - title: "Velocity gradients in atomic line data"
+    note: "The velocity gradient technique applied to new 21 cm observations of the LMC."
   - title: "Gaussian decomposition of H I spectra"
     note: "A faster version of the ROHSA decomposition code, applied to LMC H I data."
 findings:
