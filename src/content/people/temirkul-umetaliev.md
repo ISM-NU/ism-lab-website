@@ -4,6 +4,7 @@ role: "Former student"
 focus: "Neural networks, filament position angles"
 order: 7
 alumni: true
+photo: "/people/temirkul-umetaliev.webp"
 links:
   - label: "U-Net code"
     href: "https://github.com/Temirkul/ism-filaments-analysis"

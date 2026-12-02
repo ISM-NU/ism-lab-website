@@ -3,6 +3,7 @@
 // 2026-11-16) or a published record, and the public data it works with.
 // Link only public repositories: VGT.jl is private, so its direction has none. No
 // positions, funding or computing are implied. The PI confirms this list.
+// Ongoing methods and questions stay general (Dana, 2026-12-02).
 export interface Direction {
   title: string;
   /** What exists today. */
@@ -24,19 +25,11 @@ export const directions: Direction[] = [
     line: "lmc",
   },
   {
-    title: "Cold neutral gas in the LMC",
-    exists: "ROHSA-LMC runs the ROHSA Gaussian decomposition (Marchal et al. 2019) on LMC H I cubes, with velocity-layer cubes and disk de-rotation.",
-    open: "Interpreting the decomposed components, and separating the cold neutral medium from the rest of the atomic gas.",
+    title: "Gaussian decomposition of LMC H I",
+    exists: "ROHSA-LMC runs the ROHSA Gaussian decomposition (Marchal et al. 2019) on LMC H I cubes.",
+    open: "Making the decomposition faster and applying it to more H I data.",
     data: "GASS H I (Parkes)",
     code: { label: "ISM-NU/ROHSA-LMC", href: "https://github.com/ISM-NU/ROHSA-LMC" },
-    line: "lmc",
-  },
-  {
-    title: "Supergiant shells and the field",
-    exists: "LMC-shells compares the rims of optical supergiant shells (DeMCELS Hα and [S II]) with the field directions from velocity gradients and from Planck, with synthetic controls.",
-    open: "Extending the rim-tangency test and the controls to more shells.",
-    data: "DeMCELS Hα and [S II], velocity-gradient maps, Planck 353 GHz",
-    code: { label: "ISM-NU/LMC-shells", href: "https://github.com/ISM-NU/LMC-shells" },
     line: "lmc",
   },
   {

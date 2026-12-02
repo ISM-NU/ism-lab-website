@@ -1,7 +1,7 @@
 ---
 title: "Machine learning techniques"
 code: "ML"
-summary: "Neural networks that find interstellar filaments in dust maps and measure their position angles, and that estimate the virial parameter of molecular clouds."
+summary: "Neural networks that find interstellar filaments in dust maps and measure their position angles, and neural-network approaches applied to simulations of the turbulent interstellar medium."
 order: 7
 image: "/sky/ml-card-960.webp"
 imageCaption: "G202.3+2.5 · Herschel 250 µm, U-Net filament pixels in red"
@@ -14,8 +14,9 @@ papers:
   - "2024IAUGA..32P.104A"
   - "2022arXiv220500683A"
 upcoming:
-  - title: "Virial parameter from a neural network"
-    note: "A network trained to predict the virial parameter of molecular clouds, which says whether a cloud's internal motions can hold it up against its own gravity."
+  # Unpublished work is described in general terms only (Dana, 2026-12-02).
+  - title: "Neural networks and turbulence simulations"
+    note: "Neural-network approaches applied to simulations of the turbulent interstellar medium."
 ---
 
 Large surveys hold more filaments than anyone can trace by hand. We

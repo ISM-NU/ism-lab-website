@@ -13,10 +13,11 @@ papers:
   - "2024IAUGA..32P.103A"
   - "2023MNRAS.524.2994H"
 upcoming:
-  - title: "Field from GASKAP-HI velocity gradients"
-    note: "The same velocity-gradient method applied to GASKAP-HI 21 cm data, at 30 arcsecond resolution instead of the 16 arcminutes of GASS."
-  - title: "Separating the cold neutral medium"
-    note: "Gaussian decomposition of every H I spectrum (ROHSA) separates the cold neutral medium from the rest of the atomic gas."
+  # Unpublished work is described in general terms only (Dana, 2026-12-02).
+  - title: "Velocity gradients in atomic line data"
+    note: "The velocity gradient technique applied to new 21 cm observations of the LMC."
+  - title: "Gaussian decomposition of H I spectra"
+    note: "A faster version of the ROHSA decomposition code, applied to LMC H I data."
 findings:
   # Abstract: "After foreground removal, the geometry of the plane-of-the-sky magnetic field in the LMC tends to
   # follow the structure of the atomic gas in the LMC. This is notably the case along the molecular ridges
@@ -68,6 +69,3 @@ Lazarian, Alina et al. (2023) argued from simulated multiphase H I and GALFA-HI
 data that thin channels are dominated by velocity fluctuations, so the
 striations trace the turbulent velocity field and align with the field best in
 the thinnest channels.
-
-The same 21 cm spectra also separate the cold neutral medium from the rest of
-the atomic gas. Molecular clouds form out of the cold phase.

@@ -53,7 +53,7 @@ export const edges: GEdge[] = [
   { a: "hi", b: "vgt", papers: ["2023MNRAS.518.4466A", "2026IAUS..392..179A", "2024IAUGA..32P.103A"] },
   // Mon OB1: velocity and intensity gradients of TRAO CO compared with Planck.
   { a: "trao", b: "vgt", papers: ["2022A&A...658A..90A"] },
-  { a: "hi", b: "gauss", papers: [], soon: "In progress: the cold neutral medium separated by Gaussian decomposition (ROHSA)" },
+  { a: "hi", b: "gauss", papers: [], soon: "In progress: Gaussian decomposition of H I spectra (ROHSA)" },
 ];
 
 // Method papers that do not tie to one instrument in their title.
