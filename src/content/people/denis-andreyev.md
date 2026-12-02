@@ -1,7 +1,7 @@
 ---
 name: "Denis Andreyev"
 role: "Undergraduate student"
-focus: "LMC magnetic field, atomic gas, software"
+focus: "LMC magnetic field, Milky Way foreground, atomic gas"
 order: 8
 photo: "/people/denis-andreyev.webp"
 # Unpublished work is described in general terms only (Dana, 2026-12-02).
@@ -9,12 +9,12 @@ links:
   - label: "GitHub"
     href: "https://github.com/unsound-mint"
 lines: [lmc]
-short: "Improves the efficiency of the ROHSA decomposition code and applies the velocity gradient technique to atomic line data. Also builds this website."
+short: "Improves the efficiency of the ROHSA decomposition code and applies the velocity gradient technique to atomic line data, to separate the Milky Way foreground from the Large Magellanic Cloud and study the LMC's magnetic field and atomic gas. Also builds this website."
 work:
   - title: "VGT.jl"
-    note: "The velocity gradient technique as a parallel Julia package. Private until publication."
+    note: "The velocity gradient technique as a parallel Julia package, tested on synthetic cubes from MHD simulations. Private until publication."
   - title: "ROHSA-LMC"
-    note: "The ROHSA Gaussian decomposition for H I cubes, with OpenMP speed-ups."
+    note: "ROHSA Gaussian decomposition of LMC H I cubes, with OpenMP speed-ups, velocity-layer cubes and disk de-rotation."
     href: "https://github.com/ISM-NU/ROHSA-LMC"
   - title: "Pull requests to ROHSA"
     note: "OpenMP parallelisation, a faster cost function and convolution, binary input, and an integer-overflow fix for large cubes, offered to the upstream ROHSA code."
@@ -32,4 +32,4 @@ work:
     note: "Static Astro site built on real sky data."
     href: "https://github.com/ISM-NU/ism-lab-website"
 ---
-Improves the efficiency of the ROHSA decomposition code and applies the velocity gradient technique to atomic line data. Also builds this website.
+Improves the efficiency of the ROHSA decomposition code and applies the velocity gradient technique to atomic line data, to separate the Milky Way foreground from the Large Magellanic Cloud and study the LMC's magnetic field and atomic gas. Also builds this website.

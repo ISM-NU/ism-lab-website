@@ -4,8 +4,7 @@ role: "Undergraduate student"
 focus: "Magnetic fields in filaments, dust polarization"
 order: 11
 photo: "/people/yelizaveta-chereda.webp"
-# Both lines from her bio (filaments, dust polarization). Unpublished work is
-# described in general terms only (Dana, 2026-12-02).
+# Both lines from her bio (filaments, dust polarization).
 lines: [filaments, dust-polarization]
 ---
-Studies the magnetic field in interstellar filaments with dust polarization and molecular line observations.
+Maps the plane-of-sky magnetic field direction in an interstellar filament by combining dust polarization with molecular line observations. Compares the gradient-based field orientation with Planck dust polarization.

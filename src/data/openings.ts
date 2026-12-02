@@ -26,7 +26,7 @@ export const directions: Direction[] = [
   },
   {
     title: "Gaussian decomposition of LMC H I",
-    exists: "ROHSA-LMC runs the ROHSA Gaussian decomposition (Marchal et al. 2019) on LMC H I cubes.",
+    exists: "ROHSA-LMC runs the ROHSA Gaussian decomposition (Marchal et al. 2019) on LMC H I cubes, with velocity-layer cubes and disk de-rotation.",
     open: "Making the decomposition faster and applying it to more H I data.",
     data: "GASS H I (Parkes)",
     code: { label: "ISM-NU/ROHSA-LMC", href: "https://github.com/ISM-NU/ROHSA-LMC" },
