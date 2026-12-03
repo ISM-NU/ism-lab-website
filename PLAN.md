@@ -273,5 +273,11 @@ before the site goes public.
       Galactic centre composite and Webb release images, credit bottom right.
       The planetarium photo was too soft (1280 px WhatsApp export) to fill a
       wide screen. Research, Data and the research lines keep their framed map.
+- [x] Backdrops run 480 px past the band and fade out (SkyBackdrop.astro;
+      <main> is the stacking context that holds them). Every inner page has
+      one now: framed-map pages get a blurred glow of the map (Data: Taurus,
+      as its LMC map averages near black), People and person pages Mon OB1.
+      Headless Chrome screenshots of /data show the head black; real Chrome
+      renders it.
 - [ ] The WhatsApp videos (planetarium, a school class with an orrery) are
       not on the page; decide whether short clips belong there

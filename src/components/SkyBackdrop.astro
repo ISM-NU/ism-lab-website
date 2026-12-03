@@ -1,0 +1,34 @@
+---
+// Sky image behind a page's top band. It runs past the band's bottom edge and
+// fades out over the content below, so the page does not cut from image to
+// black on a hard line. Needs its parent to be position: relative with no
+// z-index of its own: the image then sits at z-index -1 in <main>'s stacking
+// context (Base.astro), under every bit of page content, and <main> clips it.
+// blur: a soft, enlarged copy of the band's own framed image instead of a
+// separate picture (research and data pages).
+interface Props { src: string; srcset?: string; position?: string; blur?: boolean }
+const { src, srcset, position, blur = false } = Astro.props;
+---
+
+<div class:list={["sky", { blur }]} aria-hidden="true">
+  <img src={src} srcset={srcset} sizes="100vw" alt="" decoding="async" fetchpriority="high" style={position ? `object-position: ${position}` : undefined} />
+</div>
+
+<style>
+  /* 480 px of run-out below the band. */
+  .sky { position: absolute; left: 0; right: 0; top: 0; height: calc(100% + 480px); z-index: -1; pointer-events: none; overflow: hidden;
+    /* Dim under the text on the left, full on the right; fade out over the
+       last 45% of the height. The two masks multiply. */
+    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.4) 15%, rgba(0, 0, 0, 0.85) 55%, #000), linear-gradient(#000 55%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.4) 15%, rgba(0, 0, 0, 0.85) 55%, #000), linear-gradient(#000 55%, transparent);
+    mask-composite: intersect; }
+  img { width: 100%; height: 100%; object-fit: cover; }
+  /* Blurred, the mean colour is all that is left, and most sky images average
+     near black: lift it so the glow reads. */
+  .blur img { filter: blur(48px) saturate(1.2) brightness(1.3); transform: scale(1.15); opacity: 0.6; }
+  @media (max-width: 800px) {
+    /* The text spans the full width on phones: dim evenly instead. */
+    .sky { -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 0.55) 50%, transparent); mask-image: linear-gradient(rgba(0, 0, 0, 0.55) 50%, transparent); }
+  }
+</style>

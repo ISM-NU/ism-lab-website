@@ -5,13 +5,18 @@
 import type { CollectionEntry } from "astro:content";
 import Avatar from "./Avatar.astro";
 import { personLinks } from "../lib/people";
+import SkyBackdrop from "./SkyBackdrop.astro";
+import { backdrops } from "../data/backdrops";
 interface Props { p: CollectionEntry<"people">; initials: string; level?: "h1" | "h2"; href?: string; top?: boolean }
 const { p, initials, level = "h2", href, top = true } = Astro.props;
 const H = level;
+// At the top of the page the block is the page's head, so it gets the sky backdrop.
+const bd = top ? backdrops.people : undefined;
 const links = personLinks(p);
 ---
 
 <section class:list={["lead-sec", { top }]} id={p.id} aria-labelledby={`${p.id}-h`}>
+  {bd && <SkyBackdrop src={`${bd.src}-1920.webp`} srcset={`${bd.src}-960.webp 960w, ${bd.src}-1920.webp 1920w`} position={bd.position} />}
   <div class="gut max lead hover-clear">
     <Avatar photo={p.data.photo} initials={initials} big eager />
     <div class="lead-meta">
@@ -23,11 +28,16 @@ const links = personLinks(p);
       {links.length > 0 && <ul class="links">{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>}
     </div>
   </div>
+  {bd && <p class="bd-cap label">{bd.caption}</p>}
 </section>
 
 <style>
   .lead-sec { padding: clamp(32px, 6vw, 64px) 0; border-bottom: 1px solid var(--hair); }
-  .lead-sec.top { padding-top: calc(var(--bar-h) + clamp(32px, 5vw, 64px)); }
+  /* No z-index: the backdrop must land in <main>'s stacking context. */
+  .lead-sec.top { position: relative; padding-top: calc(var(--bar-h) + clamp(32px, 5vw, 64px)); border-bottom-color: transparent; }
+  .lead-sec.top .lead-meta { text-shadow: 0 0 12px #000; }
+  .bd-cap { position: absolute; right: var(--gut-r); bottom: 16px; color: var(--ink); opacity: 0.7; text-shadow: 0 0 8px #000; }
+  @media (max-width: 800px) { .bd-cap { position: static; padding: 24px var(--gut-r) 0 var(--gut); } }
   .lead { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
   .lead-meta { display: grid; gap: 16px; align-content: start; }
   .red { color: var(--signal); }

@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
+import { backdrops } from "../data/backdrops";
 
 // CDS catalogue DOIs checked against DataCite (api.datacite.org) on 2026-11-15.
 // J/A+A/711/A157 has none registered yet, so it links to the VizieR mirror at
@@ -24,7 +25,7 @@ const surveys = [
 ---
 
 <Base title="Data" description="Public catalogues, cubes and code from the ISM group, and the survey data used on this site.">
-  <PageHead title="Open data and code" intro="Catalogues and cubes from our papers, our code, and the public surveys used for the images on this site. Data can be shared in a collaborative manner upon request: write to us through the contact page."
+  <PageHead backdrop={backdrops.data} title="Open data and code" intro="Catalogues and cubes from our papers, our code, and the public surveys used for the images on this site. Data can be shared in a collaborative manner upon request: write to us through the contact page."
     image="/sky/lmc-bfield.webp" caption="LMC · Planck 353 GHz dust, field orientation as texture" />
 
   <section class="sec" style="padding-top: clamp(32px,6vw,64px)">

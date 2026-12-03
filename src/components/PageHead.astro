@@ -2,15 +2,20 @@
 // Header band for inner pages: a big condensed title next to a framed sky
 // image with its catalogue line, like a target readout.
 import MapFrame from "./MapFrame.astro";
-// backdrop: a sky image behind the whole band (src/data/backdrops.ts), dimmed
-// toward the text side, with its credit line bottom right like the home hero.
+import SkyBackdrop from "./SkyBackdrop.astro";
+// backdrop: a sky image behind the band (src/data/backdrops.ts) with its credit
+// line bottom right, like the home hero. A band with a framed image and no
+// backdrop gets a blurred copy of that image instead.
 import type { Backdrop } from "../data/backdrops";
 interface Props { title: string; intro?: string; image?: string; caption?: string; backdrop?: Backdrop }
 const { title, intro, image, caption, backdrop } = Astro.props;
 ---
 
-<header class:list={["ph", { bd: backdrop }]}>
-  {backdrop && <img class="bd-img" src={`${backdrop.src}-1920.webp`} srcset={`${backdrop.src}-960.webp 960w, ${backdrop.src}-1920.webp 1920w`} sizes="100vw" alt="" decoding="async" fetchpriority="high" style={backdrop.position ? `object-position: ${backdrop.position}` : undefined} />}
+<header class:list={["ph", { bd: backdrop || image }]}>
+  {backdrop && (backdrop.blur
+    ? <SkyBackdrop src={backdrop.src} blur />
+    : <SkyBackdrop src={`${backdrop.src}-1920.webp`} srcset={`${backdrop.src}-960.webp 960w, ${backdrop.src}-1920.webp 1920w`} position={backdrop.position} />)}
+  {!backdrop && image && <SkyBackdrop src={image} blur />}
   <div class="gut max grid">
     <div class="txt">
       <h1 class="brut page" data-scramble>{title}</h1>
@@ -25,19 +30,16 @@ const { title, intro, image, caption, backdrop } = Astro.props;
       </figure>
     )}
   </div>
-  {backdrop && <p class="bd-cap label">{backdrop.caption}</p>}
+  {backdrop && !backdrop.blur && <p class="bd-cap label">{backdrop.caption}</p>}
 </header>
 
 <style>
   .ph { padding-top: calc(var(--bar-h) + clamp(48px, 9vw, 128px)); padding-bottom: clamp(32px, 6vw, 64px); border-bottom: 1px solid var(--hair); }
-  .bd { position: relative; overflow: hidden; }
-  .bd-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-  /* Dark under the text, open on the right, and fading to the page's black
-     at the bottom edge so the band does not end on a hard line. */
-  .bd::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0, 0, 0, 0.9) 20%, rgba(0, 0, 0, 0.45) 60%, rgba(0, 0, 0, 0.15)), linear-gradient(transparent 60%, #000); }
+  /* No z-index here: SkyBackdrop must land in <main>'s stacking context. The
+     image runs on below the band, so no hairline marks its end. */
+  .bd { position: relative; border-bottom-color: transparent; }
   .bd .txt { text-shadow: 0 0 12px #000; }
   .bd-cap { position: absolute; right: var(--gut-r); bottom: 16px; color: var(--ink); opacity: 0.7; text-shadow: 0 0 8px #000; }
-  .bd { isolation: isolate; }
   .grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
   .txt { display: grid; gap: 24px; }
   .intro { max-width: 52ch; font-size: 16px; }
@@ -50,7 +52,6 @@ const { title, intro, image, caption, backdrop } = Astro.props;
   .br { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
   figcaption { position: absolute; left: 16px; top: calc(100% + 8px); color: var(--grey); }
   @media (max-width: 800px) {
-    .bd::before { background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.75) 55%, #000); }
     .bd-cap { position: static; padding: 24px var(--gut-r) 0 var(--gut); }
     .grid { grid-template-columns: minmax(0, 1fr); }
     .frame { max-width: 420px; }
