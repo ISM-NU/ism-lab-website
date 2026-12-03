@@ -16,7 +16,7 @@ const links = personLinks(p);
 ---
 
 <section class:list={["lead-sec", { top }]} id={p.id} aria-labelledby={`${p.id}-h`}>
-  {bd && <SkyBackdrop src={`${bd.src}-1920.webp`} srcset={`${bd.src}-960.webp 960w, ${bd.src}-1920.webp 1920w`} position={bd.position} />}
+  {bd && <SkyBackdrop src={`${bd.src}-1920.webp`} srcset={`${bd.src}-960.webp 960w, ${bd.src}-1920.webp 1920w`} position={bd.position} dim={bd.dim} text="wide" />}
   <div class="gut max lead hover-clear">
     <Avatar photo={p.data.photo} initials={initials} big eager />
     <div class="lead-meta">

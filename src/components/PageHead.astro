@@ -14,7 +14,7 @@ const { title, intro, image, caption, backdrop } = Astro.props;
 <header class:list={["ph", { bd: backdrop || image }]}>
   {backdrop && (backdrop.blur
     ? <SkyBackdrop src={backdrop.src} blur />
-    : <SkyBackdrop src={`${backdrop.src}-1920.webp`} srcset={`${backdrop.src}-960.webp 960w, ${backdrop.src}-1920.webp 1920w`} position={backdrop.position} />)}
+    : <SkyBackdrop src={`${backdrop.src}-1920.webp`} srcset={`${backdrop.src}-960.webp 960w, ${backdrop.src}-1920.webp 1920w`} position={backdrop.position} dim={backdrop.dim} />)}
   {!backdrop && image && <SkyBackdrop src={image} blur />}
   <div class="gut max grid">
     <div class="txt">

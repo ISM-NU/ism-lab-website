@@ -277,7 +277,12 @@ before the site goes public.
       <main> is the stacking context that holds them). Every inner page has
       one now: framed-map pages get a blurred glow of the map (Data: Taurus,
       as its LMC map averages near black), People and person pages Mon OB1.
-      Headless Chrome screenshots of /data show the head black; real Chrome
-      renders it.
+      Headless Chrome screenshots of /data, /research and person pages show
+      the head black; real Chrome renders it. Check those in real Chrome.
+- [x] Contrast pass in context (2026-12-03): image full in the band, 25% at
+      its bottom edge, gone 480 px below, so content sits on near-black;
+      stronger dimming under the text column; person heads dim the whole
+      content width; bright images toned to a common level (`dim` in
+      backdrops.ts).
 - [ ] The WhatsApp videos (planetarium, a school class with an orrery) are
       not on the page; decide whether short clips belong there

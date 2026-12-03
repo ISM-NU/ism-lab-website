@@ -1,34 +1,45 @@
 ---
-// Sky image behind a page's top band. It runs past the band's bottom edge and
-// fades out over the content below, so the page does not cut from image to
-// black on a hard line. Needs its parent to be position: relative with no
-// z-index of its own: the image then sits at z-index -1 in <main>'s stacking
-// context (Base.astro), under every bit of page content, and <main> clips it.
+// Sky image behind a page's top band. Full strength in the band, a faint glow
+// at the band's bottom edge, gone 480 px further down: the page does not cut
+// from image to black on a hard line, and content below the band always sits
+// on near-black. Needs its parent to be position: relative with no z-index of
+// its own: the image then sits at z-index -1 in <main>'s stacking context
+// (global.css), under every bit of page content, and <main> clips it.
 // blur: a soft, enlarged copy of the band's own framed image instead of a
 // separate picture (research and data pages).
-interface Props { src: string; srcset?: string; position?: string; blur?: boolean }
-const { src, srcset, position, blur = false } = Astro.props;
+// dim: CSS brightness for images much brighter than the rest (backdrops.ts).
+// text: where the band's text sits. "left" (page heads: title left, framed map
+// or open sky right) or "wide" (person heads: photo left, bio right), which
+// dims the whole content width and leaves the image to the screen edges.
+interface Props { src: string; srcset?: string; position?: string; blur?: boolean; dim?: number; text?: "left" | "wide" }
+const { src, srcset, position, blur = false, dim, text = "left" } = Astro.props;
+const style = [position && `object-position: ${position}`, dim && `filter: brightness(${dim}) saturate(${Math.min(1, dim + 0.1)})`].filter(Boolean).join("; ");
 ---
 
-<div class:list={["sky", { blur }]} aria-hidden="true">
-  <img src={src} srcset={srcset} sizes="100vw" alt="" decoding="async" fetchpriority="high" style={position ? `object-position: ${position}` : undefined} />
+<div class:list={["sky", { blur, wide: text === "wide" }]} aria-hidden="true">
+  <img src={src} srcset={srcset} sizes="100vw" alt="" decoding="async" fetchpriority="high" style={style || undefined} />
 </div>
 
 <style>
-  /* 480 px of run-out below the band. */
   .sky { position: absolute; left: 0; right: 0; top: 0; height: calc(100% + 480px); z-index: -1; pointer-events: none; overflow: hidden;
-    /* Dim under the text on the left, full on the right; fade out over the
-       last 45% of the height. The two masks multiply. */
-    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.4) 15%, rgba(0, 0, 0, 0.85) 55%, #000), linear-gradient(#000 55%, transparent);
+    /* Two masks, multiplied. Across: dim under the text column, full on the
+       right. Down: full through the band, 25% at its bottom edge (100% - 480px),
+       zero at the end of the run-out. */
+    --across: linear-gradient(90deg, rgba(0, 0, 0, 0.3) 10%, rgba(0, 0, 0, 0.4) 35%, rgba(0, 0, 0, 0.9) 65%, #000);
+    --down: linear-gradient(#000, #000 calc(100% - 640px), rgba(0, 0, 0, 0.25) calc(100% - 480px), transparent);
+    -webkit-mask-image: var(--across), var(--down);
     -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.4) 15%, rgba(0, 0, 0, 0.85) 55%, #000), linear-gradient(#000 55%, transparent);
+    mask-image: var(--across), var(--down);
     mask-composite: intersect; }
+  /* Content is at most 1320 px wide and centred (.max), so the image shows
+     in full only beyond it. */
+  .wide { --across: linear-gradient(90deg, #000, rgba(0, 0, 0, 0.3) max(0px, calc(50% - 560px)), rgba(0, 0, 0, 0.3) min(100%, calc(50% + 560px)), #000); }
   img { width: 100%; height: 100%; object-fit: cover; }
   /* Blurred, the mean colour is all that is left, and most sky images average
-     near black: lift it so the glow reads. */
-  .blur img { filter: blur(48px) saturate(1.2) brightness(1.3); transform: scale(1.15); opacity: 0.6; }
+     near black: lift it so the glow reads, but keep it a tint. */
+  .blur img { filter: blur(48px) saturate(1.2) brightness(1.3); transform: scale(1.15); opacity: 0.5; }
   @media (max-width: 800px) {
     /* The text spans the full width on phones: dim evenly instead. */
-    .sky { -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 0.55) 50%, transparent); mask-image: linear-gradient(rgba(0, 0, 0, 0.55) 50%, transparent); }
+    .sky { --across: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)); --down: linear-gradient(#000, #000 calc(100% - 640px), rgba(0, 0, 0, 0.2) calc(100% - 480px), transparent); }
   }
 </style>
