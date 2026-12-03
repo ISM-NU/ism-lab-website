@@ -275,14 +275,17 @@ before the site goes public.
       wide screen. Research, Data and the research lines keep their framed map.
 - [x] Backdrops run 480 px past the band and fade out (SkyBackdrop.astro;
       <main> is the stacking context that holds them). Every inner page has
-      one now: framed-map pages get a blurred glow of the map (Data: Taurus,
-      as its LMC map averages near black), People and person pages Mon OB1.
-      Headless Chrome screenshots of /data, /research and person pages show
-      the head black; real Chrome renders it. Check those in real Chrome.
+      a sharp one; framed-map pages get a different image of the same region
+      or theme (no blur, Denis 2026-12-03). Headless Chrome screenshots of
+      /data, /research and person pages show the head black; check those in
+      real Chrome.
 - [x] Contrast pass in context (2026-12-03): image full in the band, 25% at
       its bottom edge, gone 480 px below, so content sits on near-black;
       stronger dimming under the text column; person heads dim the whole
       content width; bright images toned to a common level (`dim` in
       backdrops.ts).
+- [x] Uppercase labels turned µ and Hα into M and A ("250 MM", "SHASSA HA");
+      KeepGreek.astro keeps their case in PageHead, PersonHead and MapFrame.
+      Other uppercase text with Greek letters needs the same wrapper.
 - [ ] The WhatsApp videos (planetarium, a school class with an orrery) are
       not on the page; decide whether short clips belong there

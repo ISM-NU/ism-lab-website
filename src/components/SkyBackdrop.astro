@@ -5,19 +5,19 @@
 // on near-black. Needs its parent to be position: relative with no z-index of
 // its own: the image then sits at z-index -1 in <main>'s stacking context
 // (global.css), under every bit of page content, and <main> clips it.
-// blur: a soft, enlarged copy of the band's own framed image instead of a
-// separate picture (research and data pages).
-// dim: CSS brightness for images much brighter than the rest (backdrops.ts).
+// b: an entry of src/data/backdrops.ts (file, crop, dimming).
 // text: where the band's text sits. "left" (page heads: title left, framed map
 // or open sky right) or "wide" (person heads: photo left, bio right), which
 // dims the whole content width and leaves the image to the screen edges.
-interface Props { src: string; srcset?: string; position?: string; blur?: boolean; dim?: number; text?: "left" | "wide" }
-const { src, srcset, position, blur = false, dim, text = "left" } = Astro.props;
-const style = [position && `object-position: ${position}`, dim && `filter: brightness(${dim}) saturate(${Math.min(1, dim + 0.1)})`].filter(Boolean).join("; ");
+import type { Backdrop } from "../data/backdrops";
+interface Props { b: Backdrop; text?: "left" | "wide" }
+const { b, text = "left" } = Astro.props;
+const [small, large] = b.w ?? [960, 1920];
+const style = [b.position && `object-position: ${b.position}`, b.dim && `filter: brightness(${b.dim}) saturate(${Math.min(1, b.dim + 0.1)})`].filter(Boolean).join("; ");
 ---
 
-<div class:list={["sky", { blur, wide: text === "wide" }]} aria-hidden="true">
-  <img src={src} srcset={srcset} sizes="100vw" alt="" decoding="async" fetchpriority="high" style={style || undefined} />
+<div class:list={["sky", { wide: text === "wide" }]} aria-hidden="true">
+  <img src={`${b.src}-${large}.webp`} srcset={`${b.src}-${small}.webp ${small}w, ${b.src}-${large}.webp ${large}w`} sizes="100vw" alt="" decoding="async" fetchpriority="high" style={style || undefined} />
 </div>
 
 <style>
@@ -35,9 +35,6 @@ const style = [position && `object-position: ${position}`, dim && `filter: brigh
      in full only beyond it. */
   .wide { --across: linear-gradient(90deg, #000, rgba(0, 0, 0, 0.3) max(0px, calc(50% - 560px)), rgba(0, 0, 0, 0.3) min(100%, calc(50% + 560px)), #000); }
   img { width: 100%; height: 100%; object-fit: cover; }
-  /* Blurred, the mean colour is all that is left, and most sky images average
-     near black: lift it so the glow reads, but keep it a tint. */
-  .blur img { filter: blur(48px) saturate(1.2) brightness(1.3); transform: scale(1.15); opacity: 0.5; }
   @media (max-width: 800px) {
     /* The text spans the full width on phones: dim evenly instead. */
     .sky { --across: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)); --down: linear-gradient(#000, #000 calc(100% - 640px), rgba(0, 0, 0, 0.2) calc(100% - 480px), transparent); }

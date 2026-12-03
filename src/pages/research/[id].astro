@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import PageHead from "../../components/PageHead.astro";
+import { lineBackdrops } from "../../data/backdrops";
 import PaperList from "../../components/PaperList.astro";
 import Findings from "../../components/Findings.astro";
 import { researchSections } from "../../data/research-sections";
@@ -21,7 +22,7 @@ const collab = collaborators(p.data.papers, people);
 ---
 
 <Base title={p.data.title} description={p.data.summary}>
-  <PageHead title={p.data.title} intro={p.data.summary} image={p.data.image} caption={p.data.imageCaption ?? p.data.instruments.join(" · ")} />
+  <PageHead backdrop={lineBackdrops[p.id]} title={p.data.title} intro={p.data.summary} image={p.data.image} caption={p.data.imageCaption ?? p.data.instruments.join(" · ")} />
 
   <section class="sec" style="padding-top: clamp(32px,6vw,64px)">
     <div class="gut max">

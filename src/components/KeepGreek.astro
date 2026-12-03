@@ -1,0 +1,12 @@
+---
+// Text for uppercase labels. text-transform: uppercase turns µ and lowercase
+// Greek into capitals that read as Latin letters ("250 µm" -> "250 MM",
+// "Hα" -> "HA"), so those characters keep their case.
+interface Props { text: string }
+const parts = Astro.props.text.split(/([µα-ω])/);
+---
+{parts.map((p, i) => (i % 2 ? <span class="keep">{p}</span> : p))}
+
+<style>
+  .keep { text-transform: none; }
+</style>

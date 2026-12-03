@@ -13,6 +13,7 @@
 // compact compass, scale bar and beam only, no drawer
 // box     "block" (fills a sized parent) or "abs" (absolute, inset 0)
 // inset   distance of the bottom row from the edge
+import KeepGreek from "./KeepGreek.astro";
 import { maps } from "../lib/data";
 import type { MapImage } from "../lib/schemas";
 import { tiltAt } from "../scripts/mapframe";
@@ -86,7 +87,7 @@ const fmtBeam = (arcsec: number) => (arcsec >= 60 ? `${+(arcsec / 60).toFixed(1)
                       {b.ticks.map((t: number) => <path d={`M${x(t)} 4.5V7`} stroke="#f3f3ef" stroke-width="1" vector-effect="non-scaling-stroke" />)}
                     </svg>
                     <span class="ticks">{b.ticks.map((t: number) => <i style={`left:${x(t)}%`}>{+t.toPrecision(3)}</i>)}</span>
-                    <span class="t">{b.label} {b.unit}</span>
+                    <span class="t"><KeepGreek text={`${b.label} ${b.unit}`} /></span>
                   </div>
                 );
               })}
@@ -100,7 +101,7 @@ const fmtBeam = (arcsec: number) => (arcsec >= 60 ? `${+(arcsec / 60).toFixed(1)
                   {f < 0.012
                     ? <svg width="7" height="7" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.5" /></svg>
                     : <svg style={`width:calc(var(--side) * ${f.toFixed(4)})`} viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.9" vector-effect="non-scaling-stroke" /></svg>}
-                  <span class="t">{bm.label}</span>
+                  <span class="t"><KeepGreek text={bm.label} /></span>
                 </div>
               );
             }))}

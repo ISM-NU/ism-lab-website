@@ -3,19 +3,17 @@
 // image with its catalogue line, like a target readout.
 import MapFrame from "./MapFrame.astro";
 import SkyBackdrop from "./SkyBackdrop.astro";
+import KeepGreek from "./KeepGreek.astro";
 // backdrop: a sky image behind the band (src/data/backdrops.ts) with its credit
-// line bottom right, like the home hero. A band with a framed image and no
-// backdrop gets a blurred copy of that image instead.
+// line, like the home hero: bottom right, or bottom left when the framed
+// image's own caption takes the right.
 import type { Backdrop } from "../data/backdrops";
 interface Props { title: string; intro?: string; image?: string; caption?: string; backdrop?: Backdrop }
 const { title, intro, image, caption, backdrop } = Astro.props;
 ---
 
-<header class:list={["ph", { bd: backdrop || image }]}>
-  {backdrop && (backdrop.blur
-    ? <SkyBackdrop src={backdrop.src} blur />
-    : <SkyBackdrop src={`${backdrop.src}-1920.webp`} srcset={`${backdrop.src}-960.webp 960w, ${backdrop.src}-1920.webp 1920w`} position={backdrop.position} dim={backdrop.dim} />)}
-  {!backdrop && image && <SkyBackdrop src={image} blur />}
+<header class:list={["ph", { bd: backdrop }]}>
+  {backdrop && <SkyBackdrop b={backdrop} />}
   <div class="gut max grid">
     <div class="txt">
       <h1 class="brut page" data-scramble>{title}</h1>
@@ -26,11 +24,11 @@ const { title, intro, image, caption, backdrop } = Astro.props;
       <figure class="frame">
         <MapFrame ids={[image]} compact><img src={image} alt="" decoding="async" fetchpriority="high" /></MapFrame>
         <span class="b tl"></span><span class="b tr"></span><span class="b bl"></span><span class="b br"></span>
-        {caption && <figcaption class="label">{caption}</figcaption>}
+        {caption && <figcaption class="label"><KeepGreek text={caption} /></figcaption>}
       </figure>
     )}
   </div>
-  {backdrop && !backdrop.blur && <p class="bd-cap label">{backdrop.caption}</p>}
+  {backdrop && <p class:list={["bd-cap label", { left: image }]}><KeepGreek text={backdrop.caption} /></p>}
 </header>
 
 <style>
@@ -40,6 +38,7 @@ const { title, intro, image, caption, backdrop } = Astro.props;
   .bd { position: relative; border-bottom-color: transparent; }
   .bd .txt { text-shadow: 0 0 12px #000; }
   .bd-cap { position: absolute; right: var(--gut-r); bottom: 16px; color: var(--ink); opacity: 0.7; text-shadow: 0 0 8px #000; }
+  .bd-cap.left { right: auto; left: var(--gut); }
   .grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
   .txt { display: grid; gap: 24px; }
   .intro { max-width: 52ch; font-size: 16px; }
@@ -53,6 +52,8 @@ const { title, intro, image, caption, backdrop } = Astro.props;
   figcaption { position: absolute; left: 16px; top: calc(100% + 8px); color: var(--grey); }
   @media (max-width: 800px) {
     .bd-cap { position: static; padding: 24px var(--gut-r) 0 var(--gut); }
+    /* The frame's caption hangs below the frame out of flow (up to three lines here). */
+    .bd-cap.left { padding-top: 64px; }
     .grid { grid-template-columns: minmax(0, 1fr); }
     .frame { max-width: 420px; }
   }
