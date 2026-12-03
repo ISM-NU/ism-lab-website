@@ -13,6 +13,7 @@ import OrientationExplorer from "../components/OrientationExplorer.astro";
 import EstimatorBench from "../components/EstimatorBench.astro";
 import MonOB1 from "../components/MonOB1.astro";
 import GalacticCentre from "../components/GalacticCentre.astro";
+import LoopVideo from "../components/LoopVideo.astro";
 import { flags } from "./flags";
 
 export interface ResearchSection {
@@ -29,6 +30,19 @@ export interface ResearchSection {
 }
 
 export const researchSections: Record<string, ResearchSection[]> = {
+  "hub-filament-systems": [
+    {
+      id: "proj",
+      title: "One hub, or two?",
+      intro: "A hub in the MHD simulation of Makarova et al. (2026), first as an observer maps it, then turned in 3D.",
+      Body: LoopVideo,
+      props: {
+        src: "/video/hfs-projection",
+        label: "Animation: a map of one hub with six filaments, then the same simulated gas rotated in 3D, which shows two hubs on one line of sight",
+        caption: "In the projected map, six filaments meet at one hub. Turned in 3D, the same gas holds two hubs lying one behind the other along the line of sight. Each colour follows one filament of the map; the gas is coloured by density.",
+      },
+    },
+  ],
   "optical-polarimetry": [
     { id: "assy", title: "Assy-Turgen Observatory", intro: "The observatory is about 1000 km south-east of Nazarbayev University in Astana.", Body: AssyMap },
   ],

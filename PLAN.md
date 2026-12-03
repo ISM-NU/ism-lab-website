@@ -297,3 +297,10 @@ before the site goes public.
       its Planck Orion map (the line's data); its page frame is still soft.
 - [ ] The WhatsApp videos (planetarium, a school class with an orrery) are
       not on the page; decide whether short clips belong there
+
+## Hub-filament video (2026-12-03)
+- [x] "One hub, or two?" on /research/hub-filament-systems: rotation of the
+      simulated hub from Makarova et al. 2026 (Denis sent
+      rotate_HREG035_losz_v5.mp4), as public/video/hfs-projection.{webm,mp4}
+      via LoopVideo.astro (plays on screen only, not under reduced motion).
+- [ ] Dana / Dana Makarova to approve the caption with the rest of the HFS text

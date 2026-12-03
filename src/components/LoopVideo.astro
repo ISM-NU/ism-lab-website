@@ -1,0 +1,37 @@
+---
+// A short silent loop (a simulation turned in 3D, say) in a framed panel.
+// It plays, muted and looping, only while on screen, and not at all under
+// prefers-reduced-motion: then the poster shows and the controls start it.
+// src: path without extension; `${src}.webm`, `${src}.mp4` and
+// `${src}-poster.webp` must exist under public/.
+interface Props { src: string; label: string; caption?: string; size?: number }
+const { src, label, caption, size = 1080 } = Astro.props;
+---
+
+<figure class="lv">
+  <video class="loop" muted loop playsinline controls preload="none" poster={`${src}-poster.webp`} width={size} height={size} aria-label={label}>
+    <source src={`${src}.webm`} type="video/webm" />
+    <source src={`${src}.mp4`} type="video/mp4" />
+  </video>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  /* Square video left, caption beside it at the bottom; stacked on phones. */
+  .lv { margin: 32px 0 0; display: grid; grid-template-columns: minmax(0, 760px) minmax(0, 1fr); gap: 16px 32px; align-items: end; }
+  video { width: 100%; height: auto; aspect-ratio: 1; background: #000; border: 1px solid var(--hair); display: block; }
+  figcaption { font-size: 16px; color: var(--grey); max-width: 46ch; }
+  @media (max-width: 900px) { .lv { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<script>
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) {
+      const v = e.target as HTMLVideoElement;
+      if (e.isIntersecting && !still.matches) v.play().catch(() => {});
+      else if (!e.isIntersecting) v.pause();
+    }
+  }, { threshold: 0.4 });
+  document.querySelectorAll<HTMLVideoElement>("video.loop").forEach((v) => io.observe(v));
+</script>
