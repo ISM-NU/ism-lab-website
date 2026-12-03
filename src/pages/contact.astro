@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
+import { backdrops } from "../data/backdrops";
 import LmcSky from "../components/LmcSky.astro";
 import { ASTANA, LMC, SITES, maxAltitude, minAltitude } from "../lib/sky";
 import { GRID_DEG } from "../lib/facts";
@@ -11,7 +12,7 @@ const alma = site("alma");
 ---
 
 <Base title="Contact" description="How to reach the ISM group at Nazarbayev University, Astana.">
-  <PageHead title="Contact" intro="Please write before visiting.">
+  <PageHead backdrop={backdrops.contact} title="Contact" intro="Please write before visiting.">
   </PageHead>
   <section class="sec" style="padding-top: clamp(32px,6vw,64px)">
     <div class="gut max"><div class="grid">

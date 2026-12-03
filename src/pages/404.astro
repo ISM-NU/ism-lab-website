@@ -1,10 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
+import { backdrops } from "../data/backdrops";
 ---
 
 <Base title="Not found" description="This page does not exist.">
-  <PageHead title="Page not found">
+  <PageHead backdrop={backdrops.notFound} title="Page not found">
     <p><a href="/" class="tag fill" style="text-decoration:none;padding: 8px 12px">Home &rarr;</a></p>
   </PageHead>
 </Base>

@@ -2,6 +2,7 @@
 import { render } from "astro:content";
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
+import { backdrops } from "../data/backdrops";
 import { getNews } from "../lib/news";
 
 const items = await getNews();
@@ -11,7 +12,7 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10).replaceAll("-", ".");
 ---
 
 <Base title="News and events" description="News, seminars and events of the ISM group.">
-  <PageHead title="News and events" />
+  <PageHead backdrop={backdrops.news} title="News and events" />
   <section class="sec" style="padding-top: clamp(32px,6vw,64px)">
     <div class="gut max">
       {items.length === 0 && <p class="empty">No announcements yet.</p>}

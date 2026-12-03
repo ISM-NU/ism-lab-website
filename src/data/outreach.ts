@@ -11,9 +11,6 @@ export interface Activity {
   photos: Photo[];
 }
 
-// Page header backdrop; kept out of the photo grids so no photo shows twice.
-export const backdrop = { src: "school-dome" }; // participants lying under a projected nebula
-
 export const totals = [
   { value: "2022", label: "first seminar" },
   { value: "500+", label: "participants" },

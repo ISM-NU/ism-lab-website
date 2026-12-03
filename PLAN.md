@@ -268,5 +268,10 @@ before the site goes public.
       school (Denis). Originals in assets/outreach-src/ (untracked).
 - [ ] More summer school photos from Denis; seminar dates, speakers and titles
 - [ ] Dana to approve the page text
+- [x] Sky backdrops behind the title band of text-only pages (Outreach,
+      Publications, Join, Contact, News, 404; src/data/backdrops.ts): our
+      Galactic centre composite and Webb release images, credit bottom right.
+      The planetarium photo was too soft (1280 px WhatsApp export) to fill a
+      wide screen. Research, Data and the research lines keep their framed map.
 - [ ] The WhatsApp videos (planetarium, a school class with an orrery) are
       not on the page; decide whether short clips belong there

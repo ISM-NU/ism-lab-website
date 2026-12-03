@@ -1,13 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
-import { activities, backdrop, totals } from "../data/outreach";
+import { backdrops } from "../data/backdrops";
+import { activities, totals } from "../data/outreach";
 
 const img = (src: string, size: 640 | 1280) => `/outreach/${src}-${size}.webp`;
 ---
 
 <Base title="Outreach" description="Open astronomy seminars, public observing evenings and a summer school run by the ISM group at Nazarbayev University.">
-  <PageHead title="Outreach" backdrop={img(backdrop.src, 1280)} intro="Since 2022 we have run open seminars on astronomy and public observing evenings on the Nazarbayev University campus. More than 500 people aged 4 to 75 have taken part.">
+  <PageHead backdrop={backdrops.outreach} title="Outreach" intro="Since 2022 we have run open seminars on astronomy and public observing evenings on the Nazarbayev University campus. More than 500 people aged 4 to 75 have taken part.">
     <p><span class="tag">Work in progress</span></p>
     <dl class="totals">
       {totals.map((t) => (

@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
+import { backdrops } from "../data/backdrops";
 import PaperList from "../components/PaperList.astro";
 import { papers, papersOf, groups, isBig, instrumentNames, instrumentsOf, STELLAR, STELLAR_BIBCODES, BIG_COLLAB } from "../lib/pubs";
 
@@ -71,7 +72,7 @@ const maxN = Math.max(...perYear.map((d) => d.n));
 ---
 
 <Base title="Publications" description="Publications of the ISM group from NASA ADS, with filters by research line, instrument and role, and BibTeX.">
-  <PageHead title="Publications" intro="From NASA ADS. Titles link to the journal version or arXiv.">
+  <PageHead backdrop={backdrops.publications} title="Publications" intro="From NASA ADS. Titles link to the journal version or arXiv.">
     <dl class="stats">
       <div><dt class="label">Entries</dt><dd class="dot">{papers.length}</dd></div>
       <div><dt class="label">Citations</dt><dd class="dot">{cites}</dd></div>

@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
+import { backdrops } from "../data/backdrops";
 import { directions } from "../data/openings";
 
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
@@ -11,7 +12,7 @@ const soon = projects.flatMap((p) => p.data.upcoming.map((u) => ({ ...u, line: p
 ---
 
 <Base title="Join or visit" description="Directions in interstellar magnetic fields where a student or visitor could contribute, with the open code and public data behind each.">
-  <PageHead title="Join or visit" intro="Students and visitors are welcome to write to Dana Alina. None of the directions below is an advertised position.">
+  <PageHead backdrop={backdrops.join} title="Join or visit" intro="Students and visitors are welcome to write to Dana Alina. None of the directions below is an advertised position.">
     <p class="cta"><a class="tag fill" href="mailto:dana.alina@nu.edu.kz">dana.alina@nu.edu.kz</a></p>
   </PageHead>
 
