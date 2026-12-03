@@ -11,6 +11,9 @@ export interface Activity {
   photos: Photo[];
 }
 
+// Page header backdrop; kept out of the photo grids so no photo shows twice.
+export const backdrop = { src: "school-dome" }; // participants lying under a projected nebula
+
 export const totals = [
   { value: "2022", label: "first seminar" },
   { value: "500+", label: "participants" },
@@ -53,8 +56,9 @@ export const activities: Activity[] = [
       { src: "school-talk", alt: "A speaker stands under a dome projection of the starry sky" },
       { src: "school-milkyway", alt: "Participants lie on the floor watching the Milky Way projected on the dome" },
       { src: "school-sky", alt: "A speaker points out orbits drawn across the projected sky" },
-      { src: "school-dome", alt: "Participants lying on the floor under a projected nebula", wide: true },
+      { src: "school-moon", alt: "A participant watches the lunar surface projected on the dome" },
       { src: "school-station", alt: "A spacecraft projected overhead in the planetarium dome" },
+      { src: "school-speaker", alt: "A speaker under the projected star field, with an orbit drawn across it" },
     ],
   },
 ];

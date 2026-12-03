@@ -2,11 +2,13 @@
 // Header band for inner pages: a big condensed title next to a framed sky
 // image with its catalogue line, like a target readout.
 import MapFrame from "./MapFrame.astro";
-interface Props { title: string; intro?: string; image?: string; caption?: string }
-const { title, intro, image, caption } = Astro.props;
+// backdrop: a photo behind the whole band, darkened toward the text side.
+interface Props { title: string; intro?: string; image?: string; caption?: string; backdrop?: string }
+const { title, intro, image, caption, backdrop } = Astro.props;
 ---
 
-<header class="ph">
+<header class:list={["ph", { bd: backdrop }]}>
+  {backdrop && <img class="bd-img" src={backdrop} alt="" decoding="async" fetchpriority="high" />}
   <div class="gut max grid">
     <div class="txt">
       <h1 class="brut page" data-scramble>{title}</h1>
@@ -25,6 +27,12 @@ const { title, intro, image, caption } = Astro.props;
 
 <style>
   .ph { padding-top: calc(var(--bar-h) + clamp(48px, 9vw, 128px)); padding-bottom: clamp(32px, 6vw, 64px); border-bottom: 1px solid var(--hair); }
+  .bd { position: relative; overflow: hidden; }
+  .bd-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; z-index: -2; }
+  /* Black on the text side and along the bottom edge, so the photo reads as a
+     view through the right half and the band ends on the page's black. */
+  .bd::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #000 30%, rgba(0, 0, 0, 0.6) 62%, rgba(0, 0, 0, 0.3)), linear-gradient(transparent 50%, #000); }
+  .bd { isolation: isolate; }
   .grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
   .txt { display: grid; gap: 24px; }
   .intro { max-width: 52ch; font-size: 16px; }
@@ -37,6 +45,7 @@ const { title, intro, image, caption } = Astro.props;
   .br { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
   figcaption { position: absolute; left: 16px; top: calc(100% + 8px); color: var(--grey); }
   @media (max-width: 800px) {
+    .bd::before { background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.88) 45%, #000 80%); }
     .grid { grid-template-columns: minmax(0, 1fr); }
     .frame { max-width: 420px; }
   }

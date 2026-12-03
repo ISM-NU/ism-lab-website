@@ -1,13 +1,13 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
-import { activities, totals } from "../data/outreach";
+import { activities, backdrop, totals } from "../data/outreach";
 
 const img = (src: string, size: 640 | 1280) => `/outreach/${src}-${size}.webp`;
 ---
 
 <Base title="Outreach" description="Open astronomy seminars, public observing evenings and a summer school run by the ISM group at Nazarbayev University.">
-  <PageHead title="Outreach" intro="Since 2022 we have run open seminars on astronomy and public observing evenings on the Nazarbayev University campus. More than 500 people aged 4 to 75 have taken part.">
+  <PageHead title="Outreach" backdrop={img(backdrop.src, 1280)} intro="Since 2022 we have run open seminars on astronomy and public observing evenings on the Nazarbayev University campus. More than 500 people aged 4 to 75 have taken part.">
     <p><span class="tag">Work in progress</span></p>
     <dl class="totals">
       {totals.map((t) => (
@@ -32,7 +32,7 @@ const img = (src: string, size: 640 | 1280) => `/outreach/${src}-${size}.webp`;
             {a.photos.map((p) => (
               <li class:list={{ wide: p.wide }}>
                 <a href={img(p.src, 1280)} aria-label={`${p.alt} (full size)`}>
-                  <img src={img(p.src, 640)} srcset={`${img(p.src, 640)} 640w, ${img(p.src, 1280)} 1280w`} sizes={p.wide ? "(max-width: 900px) 100vw, 640px" : "(max-width: 900px) 50vw, 240px"} alt={p.alt} loading="lazy" decoding="async" />
+                  <img src={img(p.src, 640)} srcset={`${img(p.src, 640)} 640w, ${img(p.src, 1280)} 1280w`} sizes={a.photos.length === 1 ? "(max-width: 900px) 100vw, 1000px" : p.wide ? "(max-width: 900px) 100vw, 640px" : "(max-width: 900px) 50vw, 240px"} alt={p.alt} loading="lazy" decoding="async" />
                 </a>
               </li>
             ))}
@@ -57,8 +57,8 @@ const img = (src: string, size: 640 | 1280) => `/outreach/${src}-${size}.webp`;
      alone in its row and needs its own ratio. */
   .photos li.wide { grid-column: span 2; aspect-ratio: auto; position: relative; }
   .photos li.wide img { position: absolute; inset: 0; }
-  .photos.single { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
-  .photos.single li.wide { grid-column: auto; aspect-ratio: 4 / 3; }
+  .photos.single { grid-template-columns: minmax(0, 1fr); }
+  .photos.single li.wide { grid-column: auto; aspect-ratio: 2 / 1; }
   .photos.single li.wide img { position: static; }
   .photos a { display: block; height: 100%; }
   .photos img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
