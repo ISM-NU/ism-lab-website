@@ -136,13 +136,15 @@ for (const p of [...papers].filter((p) => p.authors.length < BIG_COLLAB).sort((a
 
 /**
  * Co-authors on the group-led papers among `bibcodes`, minus current and former
- * members (`memberNames`, "First Last"). One entry per person, most shared papers
- * first. Name, affiliation and ORCID come from all our papers, newest first, so a
+ * members (`memberNames`, "First Last"). One entry per person, in author-list
+ * order: as they first appear going through `bibcodes` in the order given (the
+ * project's `papers` list), so the page credits people as the papers do. Name, affiliation and ORCID come from all our papers, newest first, so a
  * person reads the same on every project page. Without an ORCID the link is the
  * person's NASA ADS author search.
  */
 export function collaborators(bibcodes: string[], memberNames: string[]): Collaborator[] {
   const members = new Set(memberNames.map((n) => { const w = n.split(/\s+/); return personKey(`${w.at(-1)}, ${w[0]}`); }));
+  // Map keeps insertion order, which is the author-list order we want.
   const count = new Map<string, number>();
   for (const p of bibcodes.map((b) => byBibcode.get(b)).filter((p): p is Paper => !!p?.led)) {
     for (const k of new Set(p.authors.map(personKey))) if (!members.has(k)) count.set(k, (count.get(k) ?? 0) + 1);
@@ -162,8 +164,7 @@ export function collaborators(bibcodes: string[], memberNames: string[]): Collab
           : adsAuthor(last, initial),
         papers: n,
       };
-    })
-    .sort((a, b) => b.papers - a.papers || a.name.split(" ").at(-1)!.localeCompare(b.name.split(" ").at(-1)!));
+    });
 }
 
 /** NASA ADS author search for "Surname, Initial". */
