@@ -34,6 +34,8 @@ Text lives in Markdown with typed front matter (`src/content.config.ts`):
   its `registration` link. Items with `mock: true` are templates and are not
   listed. The News menu entry and the home page block appear once one real
   item exists.
+- `src/data/outreach.ts` has the Outreach page: seminars, public observing
+  evenings, the summer school, the totals and the photo list.
 
 Only published or otherwise public material goes on the site.
 
@@ -51,6 +53,7 @@ build needs none of this. Rerun the scripts when a source changes.
 | `scripts/composites.py` | Herschel, Spitzer, WISE (HiPS tiles), SHASSA H-alpha (SkyView), Planck; HiPS cutouts cached in `.cache/hips/` | `public/sky/comp-*.webp`, `src/data/composites.json`; with `insets`, the finer renders around R136 for the scroll zoom (`public/sky/lmc-30dor-*`, `lmc-tarantula-*`, `src/data/zoom-insets.json`) |
 | `scripts/assy_map.py` | Natural Earth 1:50m countries GeoJSON (path as argument) | `src/data/assy-map.json` |
 | `scripts/ml_card.py` | `public/sky/unet-herschel.webp`, `public/sky/unet-data.png` | `public/sky/ml-card-960.webp` |
+| `scripts/outreach_photos.py` | event photos as sent, in `assets/outreach-src/` (not tracked) | `public/outreach/*-640.webp`, `*-1280.webp` |
 | `scripts/people_photos.py` | member photos as sent, in `assets/people-src/` (not tracked) | `public/people/*.webp` (crop, sRGB, exposure, vibrance) |
 | `scripts/fetch_catalogues.py` | VizieR table of Alina et al. 2019 (CfA mirror) | `src/data/orientations.json` |
 | `scripts/map_meta.py` | the render scripts' grids and the Planck map | `src/data/maps.json`, `public/sky/snr-*.webp`, `public/data/*.fits` |

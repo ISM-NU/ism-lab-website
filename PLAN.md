@@ -260,3 +260,13 @@ before the site goes public.
       assets/people-src/ (untracked; copy them back from Downloads if lost)
 - [x] Adel works on the Assy polarimeter (Denis, 2026-11-21)
 - [x] Denis is an undergraduate student
+
+## Outreach page (2026-12-03)
+- [x] /outreach in the menu: open seminars, public observations, summer school
+      (NPAA 2026, facts from the NU announcement), totals from Denis (since
+      2022, 500+ people aged 4 to 75). Planetarium photos belong to the summer
+      school (Denis). Originals in assets/outreach-src/ (untracked).
+- [ ] More summer school photos from Denis; seminar dates, speakers and titles
+- [ ] Dana to approve the page text
+- [ ] The WhatsApp videos (planetarium, a school class with an orrery) are
+      not on the page; decide whether short clips belong there
