@@ -93,6 +93,10 @@ Audience: astronomers who want to learn the group's work. Correctness first.
 - [x] Research graph: layout with no lines through labels; edges cite
       bibcodes checked at build time; proposals are not solid edges
 - [x] Home: trim repeated sections
+- [x] Home on phones (2026-12-03): research cards get a 2:1 banner with the
+      line code on it and no sky-field readout; section padding 48 px; the
+      zoom runs over 400 screen heights instead of 560; three latest papers.
+      Page went from about 18 to 15 screens at 390 px
 - [x] People: unique initials, no empty grid cell
 - [x] Publications: counts on the histogram, no duplicate heading
 - [x] Checks: npm run check/build, screenshots at 1440 and 390, reduced

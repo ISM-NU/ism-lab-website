@@ -56,7 +56,7 @@ button { font: inherit; color: inherit; }
 
 .gut { padding-left: var(--gut); padding-right: var(--gut-r); }
 .max { max-width: 1320px; margin: 0 auto; }
-.sec { padding-block: clamp(64px, 10vw, 128px); }
+.sec { padding-block: clamp(48px, 10vw, 128px); }
 .sec.tight { padding-top: 0; }
 /* Two sections on the same ground would stack both paddings into one gap. */
 .sec:not(.slab) + .sec:not(.slab), .sec.slab + .sec.slab { padding-top: 0; }

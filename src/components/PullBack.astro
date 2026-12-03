@@ -27,6 +27,9 @@ const pullData = { lmc_targets: sky.lmc_targets, lmc_in_allsky: sky.lmc_in_allsk
 
 <style>
   .pull { position: relative; height: calc(560 * var(--svh, 1svh)); }
+  /* Phones scroll through the same zoom in fewer screens; the steps are
+     fractions of this height, so all of them keep their share. */
+  @media (max-width: 600px) { .pull { height: calc(400 * var(--svh, 1svh)); } }
   .stage { position: sticky; top: 0; height: calc(100 * var(--svh, 1svh)); overflow: hidden; background: var(--void); }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   .frame { position: absolute; border: 1px solid var(--ink); pointer-events: none; transform-origin: 50% 50%; display: none; }
