@@ -233,6 +233,8 @@ before the site goes public.
       photos) plus Temirkul Umetaliev (no photo or bio from him yet);
       placeholders deleted
 - [ ] Assy photos from Dana for the optical polarimetry card and page
+      (until then the card shows the Taurus dark cloud in DSS2 red,
+      scripts/line_cards.py)
 - [ ] FILDREAMS collaboration papers for the filaments line (Dana: "можно")
 - [ ] Dana to approve the summaries and page text for hub-filament systems,
       machine learning and optical polarimetry (written by Denis from the
@@ -287,5 +289,11 @@ before the site goes public.
 - [x] Uppercase labels turned µ and Hα into M and A ("250 MM", "SHASSA HA");
       KeepGreek.astro keeps their case in PageHead, PersonHead and MapFrame.
       Other uppercase text with Greek letters needs the same wrapper.
+- [x] Framed Planck renders (14-20' beam) looked soft next to the
+      composites: Research and Data frames now use the composites with the
+      Planck field as texture. New card images from scripts/line_cards.py:
+      OPT (Taurus, DSS2 red), HFS (NGC 2264, strong ridges over the
+      composite), ML (U-Net filament centre lines). The filaments line keeps
+      its Planck Orion map (the line's data); its page frame is still soft.
 - [ ] The WhatsApp videos (planetarium, a school class with an orrery) are
       not on the page; decide whether short clips belong there

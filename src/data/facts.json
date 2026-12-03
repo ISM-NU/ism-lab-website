@@ -15,7 +15,9 @@
     "galactic_centre": { "l": 0.0, "b": 0.0, "width": 2.0 },
     "monoceros_ob1": { "l": 202.9, "b": 1.9, "width": 3.0 },
     "orion": { "l": 209.0, "b": -19.0, "width": 24.0 },
-    "filament_net": { "l": 202.3, "b": 2.5, "width": 0.75 }
+    "filament_net": { "l": 202.3, "b": 2.5, "width": 0.75 },
+    "ngc2264": { "l": 202.94, "b": 2.19, "width": 1.2 },
+    "taurus_b213": { "l": 170.0, "b": -16.15, "width": 1.6 }
   },
   "lmc": {
     "distance_pc": 49590,

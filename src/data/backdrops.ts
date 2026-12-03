@@ -19,7 +19,8 @@ const GC = "Galactic centre · Spitzer IRAC, Herschel PACS and SPIRE";
 const RIDGES = "filament ridges in Herschel 250 µm (Hessian filter)";
 
 export const backdrops = {
-  research: comp("monoceros_ob1-field", `${MON}, Planck field as texture`, "55% 40%"),
+  // The framed map there is the Mon OB1 composite with the Planck field.
+  research: webb("pillars", "Pillars of Creation, M16", "50% 35%", 0.87),
   // Person heads show the image only at the screen edges; this one has
   // structure there (Rho Oph is dark at its edges).
   people: comp("monoceros_ob1", MON, "60% 40%"),
@@ -40,6 +41,7 @@ export const lineBackdrops: Record<string, Backdrop> = {
   "star-formation": webb("pillars", "Pillars of Creation, M16", "50% 35%", 0.87),
   "dust-polarization": comp("galactic_centre-field", `${GC}, Planck field as texture`, "50% 45%", 0.84),
   "hub-filament-systems": webb("ngc346", "NGC 346, Small Magellanic Cloud", "50% 40%"),
-  "machine-learning": webb("rhooph", "Rho Ophiuchi", "50% 30%", 0.73),
+  // G202.3+2.5, the framed field, lies inside Mon OB1.
+  "machine-learning": comp("monoceros_ob1", MON, "55% 40%"),
   "optical-polarimetry": webb("deepfield", "SMACS 0723 deep field"),
 };

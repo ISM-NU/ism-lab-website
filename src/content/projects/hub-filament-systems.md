@@ -3,9 +3,9 @@ title: "Hub-filament systems"
 code: "HFS"
 summary: "How interstellar gas gathers into filaments and hubs where massive stars and clusters form, studied with magnetohydrodynamic simulations, synthetic observations and JWST and ALMA data."
 order: 6
-image: "/sky/comp-monoceros_ob1-ridges-960.webp"
-imageCaption: "Mon OB1 · filament ridges in Herschel 250 µm (Hessian filter)"
-field: monoceros_ob1
+image: "/sky/hfs-card-960.webp"
+imageCaption: "NGC 2264, Mon OB1 · Herschel 250 µm ridges over Hα, WISE and SPIRE"
+field: ngc2264
 instruments: ["MHD simulations", "JWST", "ALMA"]
 keyPapers: ["2026arXiv260800441M"]
 papers:

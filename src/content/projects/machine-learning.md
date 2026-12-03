@@ -4,7 +4,7 @@ code: "ML"
 summary: "Neural networks that find interstellar filaments in dust maps and measure their position angles, and neural-network approaches applied to simulations of the turbulent interstellar medium."
 order: 7
 image: "/sky/ml-card-960.webp"
-imageCaption: "G202.3+2.5 · Herschel 250 µm, U-Net filament pixels in red"
+imageCaption: "G202.3+2.5 · Herschel 250 µm, U-Net filament centre lines in red"
 field: filament_net
 instruments: ["Herschel", "Planck", "Neural networks"]
 keyPapers: ["2025AJ....170..207U"]

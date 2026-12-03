@@ -52,7 +52,7 @@ build needs none of this. Rerun the scripts when a source changes.
 | `scripts/web_assets.py` | `assets/lmc/` | `public/sky/*.webp`, `src/data/sky.json` |
 | `scripts/composites.py` | Herschel, Spitzer, WISE (HiPS tiles), SHASSA H-alpha (SkyView), Planck; HiPS cutouts cached in `.cache/hips/` | `public/sky/comp-*.webp`, `src/data/composites.json`; with `insets`, the finer renders around R136 for the scroll zoom (`public/sky/lmc-30dor-*`, `lmc-tarantula-*`, `src/data/zoom-insets.json`) |
 | `scripts/assy_map.py` | Natural Earth 1:50m countries GeoJSON (path as argument) | `src/data/assy-map.json` |
-| `scripts/ml_card.py` | `public/sky/unet-herschel.webp`, `public/sky/unet-data.png` | `public/sky/ml-card-960.webp` |
+| `scripts/line_cards.py` | DSS2 red HiPS (Taurus, cached in `.cache/hips/`); the Mon OB1 composite and ridge renders; `public/sky/unet-herschel.webp`, `unet-data.png` | `public/sky/opt-taurus-*.webp`, `hfs-card-960.webp`, `ml-card-960.webp` |
 | `scripts/outreach_photos.py` | event photos as sent, in `assets/outreach-src/` (not tracked) | `public/outreach/*-640.webp`, `*-1280.webp` |
 | `scripts/people_photos.py` | member photos as sent, in `assets/people-src/` (not tracked) | `public/people/*.webp` (crop, sRGB, exposure, vibrance) |
 | `scripts/fetch_catalogues.py` | VizieR table of Alina et al. 2019 (CfA mirror) | `src/data/orientations.json` |
