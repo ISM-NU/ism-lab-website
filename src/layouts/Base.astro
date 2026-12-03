@@ -76,7 +76,7 @@ const fullTitle = path === "/" ? "ISM group · Nazarbayev University" : `${title
     <a class="skip" href="#main">Skip to content</a>
     <div class="console" id="console" aria-hidden="true">
       <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
-      <div class="bar bottom"><span id="lst">LST Astana --:--</span><span class="hide-sm" id="lmcalt">LMC alt --</span></div>
+      <div class="bar bottom"><span id="lst">LST Astana --:--</span></div>
     </div>
     <header class="topbar" id="topbar">
       <a href="/" class="logo dot" aria-label="ISM LAB home">ISM LAB</a>
@@ -157,7 +157,6 @@ const fullTitle = path === "/" ? "ISM group · Nazarbayev University" : `${title
   .c2 { top: calc(var(--bar-h) + env(safe-area-inset-top, 0px)); right: var(--gut-r); border-width: 1px 1px 0 0; }
   .c3 { bottom: calc(34px + env(safe-area-inset-bottom, 0px)); left: var(--gut); border-width: 0 0 1px 1px; }
   .c4 { bottom: calc(34px + env(safe-area-inset-bottom, 0px)); right: var(--gut-r); border-width: 0 1px 1px 0; }
-  @media (max-width: 640px) { .console .hide-sm { display: none; } }
 
   .foot { border-top: 1px solid var(--hair); padding-block: 48px calc(96px + env(safe-area-inset-bottom, 0px)); font-size: 14px; color: var(--grey); }
   .foot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 32px; }
@@ -171,7 +170,7 @@ const fullTitle = path === "/" ? "ISM group · Nazarbayev University" : `${title
 <script>
   import { onFrame, scramble } from "../scripts/motion";
   import { $ } from "../scripts/dom";
-  import { ASTANA, LMC, altitudeAtLst, lstHours } from "../lib/sky";
+  import { ASTANA, lstHours } from "../lib/sky";
 
   // Headings marked data-scramble resolve from glyphs once, when first seen.
   const so = new IntersectionObserver((es) => {
@@ -179,16 +178,13 @@ const fullTitle = path === "/" ? "ISM group · Nazarbayev University" : `${title
   }, { threshold: 0.6 });
   document.querySelectorAll("[data-scramble]").forEach((el) => so.observe(el));
 
-  const { lon: LON, lat: LAT } = ASTANA;
+  const { lon: LON } = ASTANA;
   const pad = (n: number) => String(n).padStart(2, "0");
   function tick() {
     const now = new Date();
     $("clock").textContent = `UTC ${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}:${pad(now.getUTCSeconds())}`;
     const lst = lstHours(now, LON);
     $("lst").textContent = `LST Astana ${pad(Math.floor(lst))}:${pad(Math.floor((lst % 1) * 60))}`;
-    const alt = altitudeAtLst(lst, LAT, LMC.ra, LMC.dec);
-    // The LMC never rises at Astana's latitude, so this is always negative.
-    $("lmcalt").textContent = `LMC alt ${alt.toFixed(1)}° · below horizon`;
   }
   tick();
   setInterval(tick, 1000);
